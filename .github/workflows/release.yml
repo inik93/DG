@@ -19,8 +19,11 @@ jobs:
           cp -R module.json scripts content assets dist/last-equation-rus/
           cd dist/last-equation-rus
           zip -r ../../last-equation-rus-${GITHUB_REF_NAME}.zip module.json scripts content assets
+          cp module.json ../../module.json
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: last-equation-rus-${{ github.ref_name }}.zip
+          files: |
+            last-equation-rus-${{ github.ref_name }}.zip
+            module.json
           generate_release_notes: true
