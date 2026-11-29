@@ -99,7 +99,7 @@ async function upsertJournals() {
 async function upsertTables(content) {
   const refs = new Map();
   for (const table of content.tables ?? []) {
-    const results = table.results.map((text, index) => ({text: {content: text}, type: 0, weight: 1, range: [index + 1, index + 1]}));
+    const results = table.results.map((text, index) => ({text, type: 'text', weight: 1, range: [index + 1, index + 1]}));
     const data = {name: table.name, formula: table.formula, results, ownership: {default: 2}, flags: moduleFlags(table.sourceId, 'tables.json')};
     const doc = await upsertDocument(game.tables, RollTable, data, table.sourceId, {formula: data.formula, results: data.results, flags: data.flags}, 'tables.json');
     refs.set(table.sourceId, doc);
