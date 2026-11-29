@@ -30,7 +30,7 @@ async function importContent() {
   }
   const sceneData = await loadJSON('scenes.json');
   for (const scene of sceneData.scenes) {
-    await Scene.create({name: scene.name, width: scene.width, height: scene.height, padding: scene.padding, grid: scene.grid, background: scene.background, notes: scene.notes, ownership: {default: 2}, flags: {[MODULE_ID]: {source: 'scenes.json'}}});
+    await Scene.create({name: scene.name, width: scene.width, height: scene.height, padding: scene.padding, grid: scene.grid, background: scene.background, notes: [], ownership: {default: 2}, flags: {[MODULE_ID]: {source: 'scenes.json'}}});
   }
   for (const file of ['Таймер_2_28_13.json','Случайная_улика.json']) {
     const data = await loadJSON(file);

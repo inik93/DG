@@ -17,10 +17,13 @@ jobs:
         run: |
           mkdir -p dist/last-equation-rus
           cp -R module.json scripts content assets dist/last-equation-rus/
+          VERSION="${GITHUB_REF_NAME#v}"
+          sed -i "s#\"version\": \"[0-9.]*\"#\"version\": \"${VERSION}\"#" dist/last-equation-rus/module.json
           sed -i "s#releases/download/v[0-9.]*/last-equation-rus-v[0-9.]*.zip#releases/download/${GITHUB_REF_NAME}/last-equation-rus-${GITHUB_REF_NAME}.zip#g" dist/last-equation-rus/module.json
           cd dist/last-equation-rus
           zip -r ../../last-equation-rus-${GITHUB_REF_NAME}.zip module.json scripts content assets
           cp module.json ../../module.json
+          sed -i "s#\"version\": \"[0-9.]*\"#\"version\": \"${VERSION}\"#" ../../module.json
           sed -i "s#releases/download/v[0-9.]*/last-equation-rus-v[0-9.]*.zip#releases/download/${GITHUB_REF_NAME}/last-equation-rus-${GITHUB_REF_NAME}.zip#g" ../../module.json
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2

@@ -7,7 +7,7 @@
 В Foundry VTT откройте **Add-on Modules → Install Module → Manifest URL** и вставьте:
 
 ```text
-https://github.com/inik93/DG/releases/latest/download/module.json
+https://github.com/inik93/DG/releases/download/v1.1.6/module.json
 ```
 
 Нажмите **Install**. После установки активируйте модуль в мире Delta Green.
