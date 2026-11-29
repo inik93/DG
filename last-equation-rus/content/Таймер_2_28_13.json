@@ -1,0 +1,5 @@
+{
+  "name":"Последнее уравнение — Таймер 2:28:13",
+  "type":"script",
+  "command":"const t = '2:28:13';\nChatMessage.create({content: `<h2>Таймер</h2><p style=\"font-size:2em;text-align:center\">${t}</p><p>Числа снова появились.</p>`});"
+}
