@@ -1,0 +1,41 @@
+{
+  "id": "last-equation-rus",
+  "title": "Последнее уравнение — Delta Green",
+  "description": "Подготовка сценария The Last Equation для Delta Green: журналы, handouts, сцены и макросы.",
+  "version": "1.1.0",
+  "url": "https://github.com/inik93/DG",
+  "manifest": "https://raw.githubusercontent.com/inik93/DG/main/module.json",
+  "download": "https://github.com/inik93/DG/archive/refs/heads/main.zip",
+  "license": "LICENSE.md",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "GM preparation"
+    }
+  ],
+  "esmodules": [
+    "scripts/last-equation.js"
+  ],
+  "packs": [],
+  "relationships": {
+    "systems": [
+      {
+        "id": "deltagreen",
+        "type": "system",
+        "compatibility": {
+          "minimum": "2.0.1",
+          "verified": "2.0.1"
+        }
+      }
+    ]
+  },
+  "flags": {
+    "last-equation-rus": {
+      "contentPath": "content"
+    }
+  }
+}

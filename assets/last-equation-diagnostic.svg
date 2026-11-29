@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#203348"/>
+      <stop offset="0.62" stop-color="#0d1724"/>
+      <stop offset="1" stop-color="#050911"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#62d7d0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#b6f3e5" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g stroke="#6fe0d4" stroke-opacity="0.13" fill="none">
+    <path d="M0 180 H1600 M0 380 H1600 M0 580 H1600 M0 780 H1600"/>
+    <path d="M200 0 V1000 M500 0 V1000 M800 0 V1000 M1100 0 V1000 M1400 0 V1000"/>
+  </g>
+  <g fill="none" stroke="url(#line)" stroke-width="3" opacity="0.8">
+    <circle cx="800" cy="500" r="280"/>
+    <circle cx="800" cy="500" r="190"/>
+    <path d="M800 180 V820 M480 500 H1120 M574 274 L1026 726 M1026 274 L574 726"/>
+    <path d="M800 220 L850 400 L1030 500 L850 600 L800 780 L750 600 L570 500 L750 400 Z"/>
+  </g>
+  <g fill="#8df5e3" filter="url(#glow)">
+    <circle cx="800" cy="220" r="8"/><circle cx="1030" cy="500" r="8"/><circle cx="800" cy="780" r="8"/><circle cx="570" cy="500" r="8"/>
+  </g>
+  <g font-family="Georgia, serif" fill="#d9fff5" text-anchor="middle">
+    <text x="800" y="105" font-size="30" letter-spacing="8" opacity="0.78">DELTA GREEN // CASE FILE</text>
+    <text x="800" y="500" font-size="156" letter-spacing="14" font-weight="bold">2:28:13</text>
+    <text x="800" y="575" font-size="28" letter-spacing="5" fill="#8df5e3">THE LAST EQUATION</text>
+  </g>
+  <g font-family="monospace" fill="#91b8bb" font-size="18" opacity="0.75">
+    <text x="90" y="890">MODULE STATUS: CONTENT IMPORTED</text>
+    <text x="90" y="920">SIGNAL: MATHGEEKS / LIBRI PLURES ADMIRATIO</text>
+    <text x="1190" y="890">SCENE 01</text>
+    <text x="1190" y="920">EVIDENCE LOCKED</text>
+  </g>
+  <rect x="34" y="34" width="1532" height="932" fill="none" stroke="#6fe0d4" stroke-opacity="0.28"/>
+</svg>

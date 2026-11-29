@@ -1,0 +1,5 @@
+{
+  "name":"Последнее уравнение — Случайная улика",
+  "type":"script",
+  "command":"const clues = ['На экране повторяется 2:28:13.','В каталоге стоит девиз Libri Plures Admiratio.','В метаданных письма координаты Нью-Йорка.','Свидетель повторяет чужую фразу.','На полях записи есть четыре одинаковых штриха.'];\nconst clue = clues[Math.floor(Math.random()*clues.length)];\nChatMessage.create({content: `<h3>Улика</h3><p>${clue}</p>`});"
+}
