@@ -5,7 +5,7 @@
   "version": "1.1.0",
   "url": "https://github.com/inik93/DG",
   "manifest": "https://raw.githubusercontent.com/inik93/DG/main/module.json",
-  "download": "https://github.com/inik93/DG/archive/refs/heads/main.zip",
+  "download": "https://github.com/inik93/DG/releases/download/v1.1.0/last-equation-rus-v1.1.0.zip",
   "license": "LICENSE.md",
   "compatibility": {
     "minimum": "14",
