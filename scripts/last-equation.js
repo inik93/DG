@@ -1,5 +1,5 @@
 const MODULE_ID = 'last-equation-rus';
-const CONTENT_VERSION = '2.1.0';
+const CONTENT_VERSION = '2.1.1';
 const GM_ROLE = 2;
 
 function canImportContent() {
@@ -150,7 +150,7 @@ Hooks.once('init', () => {
   game.settings.register(MODULE_ID, 'importVersion', {scope: 'world', config: false, type: String, default: ''});
 });
 
-Hooks.once('ready', () => {
+Hooks.once('ready', async () => {
   if (!canImportContent()) return;
   const button = document.createElement('button');
   button.type = 'button';
