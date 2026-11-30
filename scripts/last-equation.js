@@ -1,5 +1,5 @@
 const MODULE_ID = 'last-equation-rus';
-const CONTENT_VERSION = '2.0.0';
+const CONTENT_VERSION = '2.1.0';
 const GM_ROLE = 2;
 
 function canImportContent() {
@@ -24,10 +24,12 @@ function findDocument(collection, sourceId, sourceFile = null, name = null) {
   return collection.find(doc => {
     const flags = doc.getFlag?.(MODULE_ID) ?? {};
     if (flags.sourceId === sourceId) return true;
+    // Legacy releases used either `source` or `sourceFile`.
+    if (sourceFile && (flags.source === sourceFile || flags.sourceFile === sourceFile)) {
+      if (!name || doc.name === name) return true;
+    }
     // Prefer the document name when older releases used one shared source file.
-    if (name && doc.name === name && (!sourceFile || flags.source === sourceFile)) return true;
-    // Migrate documents created by releases with one unique source file per document.
-    return Boolean(sourceFile && flags.source === sourceFile && !name);
+    return Boolean(name && doc.name === name && !sourceFile);
   });
 }
 
@@ -78,12 +80,11 @@ function journalPages(pages) {
 
 async function upsertJournal(data, sourceFile, sourceId, defaultOwnership = 2) {
   const payload = {name: data.name, pages: journalPages(data.pages), ownership: ownership(data.ownership, defaultOwnership), flags: moduleFlags(sourceId, sourceFile)};
-  const existing = findDocument(game.journal, sourceId);
   return upsertDocument(game.journal, JournalEntry, payload, sourceId, {pages: payload.pages, flags: payload.flags}, sourceFile);
 }
 
 async function upsertJournals() {
-  const files = ['00_Краткий_обзор.json','01_Хронология_и_таймер.json','02_Улики_и_узлы.json','03_Локации.json','04_NPC_и_угрозы.json','05_Сцены_для_чтения.json','06_Финал_и_варианты.json','07_Материалы_игрокам.json'];
+  const files = ['00_Краткий_обзор.json','01_Хронология_и_таймер.json','02_Улики_и_узлы.json','03_Локации.json','04_NPC_и_угрозы.json','05_Сцены_для_чтения.json','06_Финал_и_варианты.json','07_Материалы_игрокам.json','08_История_и_аномалия.json','09_Операция_Иапетус.json','10_Расследование_и_сцены.json'];
   for (const file of files) {
     const data = await loadJSON(file);
     await upsertJournal(data, file, `journal-${file}`);

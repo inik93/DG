@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2.0.0",
+  "contentVersion": "2.1.0",
   "title": "Последнее уравнение — расширенный набор",
   "actorFile": "actors.json",
   "itemFile": "items.json",
